@@ -65,26 +65,25 @@ NETWORK_ENV=.env.sepolia docker compose run --rm execution --help
 
 #### RPC API namespaces
 
-The execution client exposes the standard `eth`, `net`, and `web3` namespaces by default for both HTTP and WebSocket RPC.
-
-You can enable additional namespaces through your `.env.{network}` file:
+The HTTP and WebSocket RPC namespaces are set with `RETH_HTTP_API` and `RETH_WS_API` in your `.env.{network}` file.
+If these variables are omitted, the defaults are:
 
 ```bash
-RETH_HTTP_API=eth,net,web3,debug
-RETH_WS_API=eth,net,web3,txpool
+RETH_HTTP_API=web3,debug,eth,net,txpool
+RETH_WS_API=web3,debug,eth,net,txpool
 ```
 
-If these variables are omitted, the defaults are:
+For a smaller RPC surface, keep only the standard namespaces:
 
 ```bash
 RETH_HTTP_API=eth,net,web3
 RETH_WS_API=eth,net,web3
 ```
 
-Reth also supports `all` and `none`. Additional namespaces such as `debug`, `txpool`, or `miner` should only be enabled when required because they expose extra node functionality.
+Reth also supports `all` and `none`. Namespaces such as `debug`, `txpool`, or `miner` expose extra node functionality, so only enable them when you need them.
 
 > [!IMPORTANT]
-> If you previously relied on `debug`, `txpool`, or `miner` being enabled by default, add the required namespaces explicitly to your `.env.{network}` file after upgrading.
+> `miner` is no longer enabled on HTTP by default. If you rely on it, add it to `RETH_HTTP_API`.
 
 ### Sync Configuration
 
