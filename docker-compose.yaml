@@ -20,6 +20,7 @@ services:
     restart: "no"
   execution:
     container_name: giwa-el
+    restart: unless-stopped
     depends_on:
       jwt-generator:
         condition: service_completed_successfully
@@ -41,6 +42,7 @@ services:
       - ${DATA_DIR}:/app/data
   consensus:
     container_name: giwa-cl
+    restart: unless-stopped
     depends_on:
       jwt-generator:
         condition: service_completed_successfully
