@@ -126,6 +126,12 @@ To customize the mount path, set the `$DATA_DIR` environment variable.
 op-node's p2p identity and peer/discovery databases are kept in the `consensus` Docker volume.
 
 
+## 🔌 Ports
+
+Host port mappings are defined in `docker-compose.yaml`.  
+If you change a client port in your `.env.{network}` file (e.g. `RETH_HTTP_PORT`), update the matching mapping in `docker-compose.yaml` as well.
+
+
 ## ⚙️ Hardware Requirements
 
 ### Testnet
