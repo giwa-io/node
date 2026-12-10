@@ -15,6 +15,10 @@ services:
           [ -s /shared/jwtsecret.key.tmp ]
           mv /shared/jwtsecret.key.tmp /shared/jwtsecret.key
         fi
+        # The secret authenticates the Engine API, so it must be readable only
+        # by the two clients. A new key lands 0644 under the container umask,
+        # and existing installs already have a 0644 key, so chmod every run.
+        chmod 0600 /shared/jwtsecret.key
     volumes:
       - shared:/shared
     restart: "no"
