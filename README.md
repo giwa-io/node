@@ -53,7 +53,7 @@ This repository provides everything you need to run your own node on the GIWA ne
 | `OP_NODE_L1_BEACON`  | Your L1 beacon node endpoint       |
 
 ### Execution Client
-GIWA nodes run [op-reth](https://github.com/ethereum-optimism/optimism/tree/main/rust/op-reth) as the execution client.
+GIWA nodes run [op-reth](https://github.com/ethereum-optimism/optimism/tree/develop/rust/op-reth) as the execution client.
 
 Additional arguments supplied to the execution container are appended to `op-reth node`. For example, to see the available options:
 ```bash
