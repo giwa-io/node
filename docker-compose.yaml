@@ -1,7 +1,7 @@
 services:
   jwt-generator:
     container_name: giwa-jwt-generator
-    image: alpine/openssl
+    image: alpine/openssl:3.5.10
     entrypoint:
       - /bin/sh
       - -c
