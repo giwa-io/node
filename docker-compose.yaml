@@ -2,8 +2,19 @@ services:
   jwt-generator:
     container_name: giwa-jwt-generator
     image: alpine/openssl
-    entrypoint: >
-      /bin/sh -c "[ ! -s /shared/jwtsecret.key ] && openssl rand -hex 32 | tr -d '\n' > /shared/jwtsecret.key || exit 0"
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        # Write to a temp file and check it before promoting: a failed openssl
+        # or a failed write must not leave an absent or empty secret behind,
+        # and must not report success to service_completed_successfully.
+        if [ ! -s /shared/jwtsecret.key ]; then
+          openssl rand -hex 32 | tr -d '\n' > /shared/jwtsecret.key.tmp
+          [ -s /shared/jwtsecret.key.tmp ]
+          mv /shared/jwtsecret.key.tmp /shared/jwtsecret.key
+        fi
     volumes:
       - shared:/shared
     restart: "no"
@@ -16,7 +27,7 @@ services:
       context: .
       dockerfile: ./reth/Dockerfile
       args:
-        RETH_VERSION: v2.3.3
+        RETH_VERSION: v2.8.2
     env_file:
       - ${NETWORK_ENV:-.env.sepolia}
     ports:
@@ -39,7 +50,7 @@ services:
       context: .
       dockerfile: ./node/Dockerfile
       args:
-        OPNODE_VERSION: v1.19.1
+        OPNODE_VERSION: v1.19.11
     env_file:
       - ${NETWORK_ENV:-.env.sepolia}
     environment:
@@ -51,6 +62,8 @@ services:
       - "7300:7300"
     volumes:
       - shared:/shared
+      - consensus:/app/data
 
 volumes:
   shared:
+  consensus:

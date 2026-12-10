@@ -4,7 +4,7 @@
 # GIWA Node
 
 
-**GIWA** is a Ethereum Layer 2 network built on Optimism's [OP Stack](https://stack.optimism.io/).  
+**GIWA** is an Ethereum Layer 2 network built on Optimism's [OP Stack](https://stack.optimism.io/).  
 This repository provides everything you need to run your own node on the GIWA network.
 
 ## 💡 Supported Networks
@@ -29,7 +29,7 @@ This repository provides everything you need to run your own node on the GIWA ne
 4. Build and run
    ```bash
    docker compose build --parallel
-   NETWORK_ENV=<.env.{network}> docker compose up -d
+   NETWORK_ENV=.env.sepolia docker compose up -d
    ```
 
 5. Stop
@@ -39,7 +39,7 @@ This repository provides everything you need to run your own node on the GIWA ne
 
 6. Cleanup
     ```bash
-    docker compose down -v && rm -rf ./${DATA_DIR}
+    docker compose down -v && rm -rf ./reth_data
     ```
 
 
@@ -53,7 +53,12 @@ This repository provides everything you need to run your own node on the GIWA ne
 | `OP_NODE_L1_BEACON`  | Your L1 beacon node endpoint       |
 
 ### Execution Client
-GIWA nodes run [op-reth](https://github.com/ethereum-optimism/optimism/tree/main/rust/op-reth) as the execution client.
+GIWA nodes run [op-reth](https://github.com/ethereum-optimism/optimism/tree/develop/rust/op-reth) as the execution client.
+
+Additional arguments supplied to the execution container are appended to `op-reth node`. For example, to see the available options:
+```bash
+NETWORK_ENV=.env.sepolia docker compose run --rm execution --help
+```
 
 > [!NOTE]
 > op-geth is no longer supported. It cannot follow GIWA once the Karst hardfork is active. See the [op-geth sunset notice](https://docs.giwa.io/notices/giwa-chain/op-geth-sunset).
@@ -104,20 +109,22 @@ Choose one of the following sync strategies depending on your preference.
 ### Flashblocks (Optional)
 To enable Flashblocks:
 
-1. Edit your `.env.{network}` and uncomment:
+1. In `.env.sepolia`, uncomment the existing Flashblocks URL:
    ```bash
-   FLASHBLOCKS_WEBSOCKET_URL=
+   FLASHBLOCKS_WEBSOCKET_URL=wss://sepolia-flashblocks.giwa.io/ws
    ```
+   Leaving this value empty keeps Flashblocks disabled.
 
 2. Run your node:
    ```bash
-   NETWORK_ENV=<.env.{network}> docker compose up -d
+   NETWORK_ENV=.env.sepolia docker compose up -d
    ```
 
 ## 💽 Persisting Data
 
 By default, execution data is mounted to `{PROJECT_ROOT}/reth_data`.  
-To customize the mount path, set the `$DATA_DIR` environment variable.
+To customize the mount path, set the `$DATA_DIR` environment variable.  
+op-node's p2p identity and peer/discovery databases are kept in the `consensus` Docker volume.
 
 
 ## ⚙️ Hardware Requirements
@@ -141,8 +148,8 @@ For the fastest sync experience, you can restore from a snapshot instead of sync
 
 - To check logs:
 ```bash
-docker compose logs -f giwa-el
-docker compose logs -f giwa-cl
+docker compose logs -f execution
+docker compose logs -f consensus
 ```
 
 

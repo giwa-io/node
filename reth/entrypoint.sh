@@ -10,17 +10,25 @@ METRICS_PORT="${RETH_METRICS_PORT}"
 P2P_PORT="${RETH_PORT}"
 DISCOVERY_PORT="${RETH_DISCOVERY_PORT}"
 ROLLUP_SEQUENCER_HTTP="${RETH_ROLLUP_SEQUENCERHTTP}"
-PRUNING_MODE="${RETH_GCMODE}"
+PRUNING_MODE="${RETH_GCMODE:-}"
 JWT_SECRET="${RETH_AUTHRPC_JWTSECRET}"
 BOOTNODES="${RETH_BOOTNODES}"
-MAX_PEERS="${RETH_MAXPEERS:-100}"
+MAX_OUTBOUND_PEERS="${RETH_MAX_OUTBOUND_PEERS:-${RETH_MAXPEERS:-100}}"
 HTTP_API="${RETH_HTTP_API:-eth,net,web3}"
 WS_API="${RETH_WS_API:-eth,net,web3}"
 
 ADDITIONAL_ARGS=""
-if [[ "$PRUNING_MODE" == "full" ]]; then
-  ADDITIONAL_ARGS="--full"
-fi
+case "$PRUNING_MODE" in
+  full)
+    ADDITIONAL_ARGS="--full"
+    ;;
+  archive)
+    ;;
+  *)
+    echo "Invalid RETH_GCMODE: '${PRUNING_MODE}'. Expected 'full' or 'archive'." >&2
+    exit 1
+    ;;
+esac
 
 if [[ -n "${FLASHBLOCKS_WEBSOCKET_URL:-}" ]]; then
     ADDITIONAL_ARGS="$ADDITIONAL_ARGS --flashblocks-url=$FLASHBLOCKS_WEBSOCKET_URL"
@@ -45,11 +53,13 @@ exec op-reth node \
   --authrpc.port="$AUTHRPC_PORT" \
   --authrpc.jwtsecret="$JWT_SECRET" \
   --metrics=0.0.0.0:"$METRICS_PORT" \
-  --max-outbound-peers="$MAX_PEERS" \
+  --max-outbound-peers="$MAX_OUTBOUND_PEERS" \
   --chain="$GENESIS_FILE" \
   --rollup.sequencer-http="$ROLLUP_SEQUENCER_HTTP" \
   --rollup.disable-tx-pool-gossip \
   --discovery.port="$DISCOVERY_PORT" \
+  --discovery.v5.port="$DISCOVERY_PORT" \
   --port="$P2P_PORT" \
   --bootnodes="$BOOTNODES" \
-  $ADDITIONAL_ARGS
+  $ADDITIONAL_ARGS \
+  "$@"
