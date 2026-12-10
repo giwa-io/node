@@ -63,6 +63,28 @@ NETWORK_ENV=.env.sepolia docker compose run --rm execution --help
 > [!NOTE]
 > op-geth is no longer supported. It cannot follow GIWA once the Karst hardfork is active. See the [op-geth sunset notice](https://docs.giwa.io/notices/giwa-chain/op-geth-sunset).
 
+#### RPC API namespaces
+
+The HTTP and WebSocket RPC namespaces are set with `RETH_HTTP_API` and `RETH_WS_API` in your `.env.{network}` file.
+If these variables are omitted, the defaults are:
+
+```bash
+RETH_HTTP_API=web3,debug,eth,net,txpool
+RETH_WS_API=web3,debug,eth,net,txpool
+```
+
+For a smaller RPC surface, keep only the standard namespaces:
+
+```bash
+RETH_HTTP_API=eth,net,web3
+RETH_WS_API=eth,net,web3
+```
+
+Reth also supports `all` and `none`. Namespaces such as `debug`, `txpool`, or `miner` expose extra node functionality, so only enable them when you need them.
+
+> [!IMPORTANT]
+> `miner` is no longer enabled on HTTP by default. If you rely on it, add it to `RETH_HTTP_API`.
+
 ### Sync Configuration
 
 Choose one of the following sync strategies depending on your preference.
