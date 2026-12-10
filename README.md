@@ -167,5 +167,5 @@ By running this node, you are responsible for your infrastructure, security, and
 ## 🌐 Join the GIWA Community
 
 - [📖 Documentation](https://docs.giwa.io)
-- [🆇 X](https://x.com/giwachain)
+- [🆇 X](https://x.com/GIWA_by_Upbit)
 - 💬 Discord: *Coming Soon*
