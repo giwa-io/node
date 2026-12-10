@@ -67,3 +67,16 @@ for mode in full archive; do
         printf 'PASS: %s, flashblocks=%s\n' "$mode" "${flashblocks:-disabled}"
     done
 done
+
+# Regression test for #67: a FLASHBLOCKS_WEBSOCKET_URL containing a space
+# must stay one argv element, not split into extra op-reth flags.
+export RETH_GCMODE=archive FLASHBLOCKS_WEBSOCKET_URL='wss://flashblocks.example.invalid/ws --http.api=admin'
+run_entrypoint
+expected='--flashblocks-url=wss://flashblocks.example.invalid/ws --http.api=admin'
+found=0
+for arg in "${actual[@]}"; do
+    [[ "$arg" == "$expected" ]] && found=1
+    [[ "$arg" == --http.api=admin ]] && { echo "FAIL: flashblocks URL split into extra flags" >&2; exit 1; }
+done
+(( found )) || { echo "FAIL: flashblocks URL not forwarded as one argument" >&2; exit 1; }
+printf 'PASS: flashblocks URL with space stays one argument\n'

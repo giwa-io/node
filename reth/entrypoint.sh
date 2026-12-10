@@ -17,10 +17,10 @@ MAX_OUTBOUND_PEERS="${RETH_MAX_OUTBOUND_PEERS:-${RETH_MAXPEERS:-100}}"
 HTTP_API="${RETH_HTTP_API:-web3,debug,eth,net,txpool}"
 WS_API="${RETH_WS_API:-web3,debug,eth,net,txpool}"
 
-ADDITIONAL_ARGS=""
+ADDITIONAL_ARGS=()
 case "$PRUNING_MODE" in
   full)
-    ADDITIONAL_ARGS="--full"
+    ADDITIONAL_ARGS+=(--full)
     ;;
   archive)
     ;;
@@ -31,7 +31,7 @@ case "$PRUNING_MODE" in
 esac
 
 if [[ -n "${FLASHBLOCKS_WEBSOCKET_URL:-}" ]]; then
-    ADDITIONAL_ARGS="$ADDITIONAL_ARGS --flashblocks-url=$FLASHBLOCKS_WEBSOCKET_URL"
+    ADDITIONAL_ARGS+=("--flashblocks-url=$FLASHBLOCKS_WEBSOCKET_URL")
     echo "Running in flashblocks support mode"
 else
     echo "Running in vanilla mode"
@@ -61,5 +61,5 @@ exec op-reth node \
   --discovery.v5.port="$DISCOVERY_PORT" \
   --port="$P2P_PORT" \
   --bootnodes="$BOOTNODES" \
-  $ADDITIONAL_ARGS \
+  "${ADDITIONAL_ARGS[@]}" \
   "$@"
