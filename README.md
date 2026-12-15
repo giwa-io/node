@@ -121,8 +121,8 @@ To enable Flashblocks:
 
 ## 💽 Persisting Data
 
-By default, execution data is mounted to `{PROJECT_ROOT}/reth_data`.  
-To customize the mount path, set the `$DATA_DIR` environment variable.  
+By default, execution data is stored in `./reth_data` on the host and mounted to `/app/data` inside the container.  
+To customize the host path, set the `DATA_DIR` environment variable in the root `.env` file.  
 op-node's p2p identity and peer/discovery databases are kept in the `consensus` Docker volume.
 
 
