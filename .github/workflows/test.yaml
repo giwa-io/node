@@ -1,0 +1,21 @@
+name: Configuration tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check client arguments and JWT generator failures
+        run: |
+          bash tests/reth-entrypoint.sh
+          python3 tests/jwt-generator.py
+          docker compose config --quiet

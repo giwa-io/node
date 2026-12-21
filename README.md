@@ -151,6 +151,22 @@ For the fastest sync experience, you can restore from a snapshot instead of sync
 
 ## 🙋 Troubleshooting
 
+### Local configuration checks
+
+These checks require Bash, Python 3, and Docker Compose. They capture client
+arguments and exercise the JWT generator with synthetic output; no containers,
+node clients, or network connections are started.
+
+```bash
+bash tests/reth-entrypoint.sh
+python3 tests/jwt-generator.py
+docker compose config --quiet
+```
+
+The JWT generator must exit unsuccessfully when OpenSSL fails, even if OpenSSL
+printed partial output. This keeps the dependent clients from starting against
+an incomplete secret.
+
 - To check logs:
 ```bash
 docker compose logs -f execution
