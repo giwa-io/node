@@ -11,7 +11,10 @@ services:
         # or a failed write must not leave an absent or empty secret behind,
         # and must not report success to service_completed_successfully.
         if [ ! -s /shared/jwtsecret.key ]; then
-          openssl rand -hex 32 | tr -d '\n' > /shared/jwtsecret.key.tmp
+          # A pipeline would hide openssl's status behind tr, including when
+          # openssl produced partial output before failing.
+          jwt_secret=$$(openssl rand -hex 32)
+          printf '%s' "$$jwt_secret" > /shared/jwtsecret.key.tmp
           [ -s /shared/jwtsecret.key.tmp ]
           mv /shared/jwtsecret.key.tmp /shared/jwtsecret.key
         fi
