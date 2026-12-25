@@ -1,0 +1,2 @@
+# Docker copies the Linux entrypoints directly from the working tree.
+*.sh text eol=lf
