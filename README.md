@@ -169,3 +169,8 @@ By running this node, you are responsible for your infrastructure, security, and
 - [📖 Documentation](https://docs.giwa.io)
 - [🆇 X](https://x.com/giwachain)
 - 💬 Discord: *Coming Soon*
+
+## Flashblocks upgrade checks
+
+Use the [read-only probe and upgrade acceptance matrix](docs/flashblocks-upgrade.md)
+to validate pending-state behaviour and RPC compatibility before a client upgrade.
