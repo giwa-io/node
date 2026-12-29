@@ -21,10 +21,10 @@ This repository provides everything you need to run your own node on the GIWA ne
 2. Choose your network
     - For **mainnet**: *Coming soon – mainnet is currently under development.*
     - For **Testnet (Sepolia)**: Use `.env.sepolia`
-3. Configure your L1 endpoints in the env file. You can also customize other runtime parameters (e.g. network, cache, logging, metrics) directly in the env file.
-   ```bash
-   OP_NODE_L1_ETH_RPC=<your-preferred-l1-eth-rpc>
-   OP_NODE_L1_BEACON=<your-preferred-l1-beacon>
+3. In `.env.sepolia`, replace the example URLs below with your Ethereum Sepolia execution RPC and beacon API endpoints. You can also customize other runtime parameters (e.g. network, cache, logging, metrics) in this file.
+   ```dotenv
+   OP_NODE_L1_ETH_RPC=https://execution.example.invalid
+   OP_NODE_L1_BEACON=https://beacon.example.invalid
    ```
 4. Build and run
    ```bash
